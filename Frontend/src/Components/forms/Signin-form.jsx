@@ -173,7 +173,7 @@ const SigninForm = ({ onNavigate, onSuccess }) => {
                                             type="submit"
                                             disabled={isLoading}
                                             aria-busy={isLoading}
-                                            className="w-full flex justify-center py-3 px-4 border border-transparent rounded-md text-sm font-medium text-white bg-cyan-700 hover:bg-cyan-800 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-cyan-500 disabled:cursor-not-allowed disabled:opacity-70"
+                                              className="w-full flex justify-center py-3 px-4 border border-transparent rounded-md text-sm font-medium text-white bg-cyan-700 hover:bg-cyan-800 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-cyan-500 disabled:cursor-not-allowed disabled:opacity-70"
                                         >
                                             {isLoading ? 'Logging you in...' : 'Sign in'}
                                         </button>

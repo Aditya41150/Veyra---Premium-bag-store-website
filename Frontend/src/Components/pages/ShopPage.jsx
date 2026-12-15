@@ -75,13 +75,25 @@ const ShopPage = () => {
 
                 {/* Right Section Show Proudts -> Grid Layout */}
                 <div className="right-section w-full min-w-0">
-                    <div className="w-full min-h-80 p-5 sm:p-10 flex flex-col text-center items-center justify-center py-16 md:py-32 bg-white rounded-2xl shadow-md border border-gray-200">
-                        {/* SHOP ICON ->  blue */}
-                        <Handbag className='size-15 text-blue-400'/>
-                         <h1 className='text-xl sm:text-2xl font-bold mb-5 mt-8'>No Products Found</h1>
-                        <p className='max-w-lg text-sm sm:text-[15px] text-gray-500'>We couldn't find any products matching your criteria. Try adjusting your filters.</p>
-
-                        
+                    <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-3">
+                        <article className="overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-md">
+                            <img
+                                src="https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=900&q=80"
+                                alt="Classic Everyday Tote"
+                                className="h-64 w-full object-cover"
+                            />
+                            <div className="p-5">
+                                <p className="text-sm font-medium text-blue-600">Veyra Collection</p>
+                                <h2 className="mt-1 text-xl font-bold">Classic Everyday Tote</h2>
+                                <p className="mt-2 text-sm text-gray-500">A lightweight, spacious bag for everyday use.</p>
+                                <div className="mt-5 flex items-center justify-between">
+                                    <span className="text-lg font-bold">$49.99</span>
+                                    <button type="button" className="rounded-lg bg-blue-600 px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-blue-700">
+                                        Add to cart
+                                    </button>
+                                </div>
+                            </div>
+                        </article>
                     </div>
                 </div>
 

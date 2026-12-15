@@ -4,3 +4,111 @@
 :root {
 	font-family: 'Roboto', sans-serif;
 }
+
+:root {
+	--page-bg: #ffffff;
+	--surface-bg: #ffffff;
+	--surface-muted: #f9fafb;
+	--text-primary: #111827;
+	--text-secondary: #6b7280;
+	--border-color: #e5e7eb;
+}
+
+:root.dark {
+	--page-bg: #111827;
+	--surface-bg: #1f2937;
+	--surface-muted: #374151;
+	--text-primary: #f9fafb;
+	--text-secondary: #d1d5db;
+	--border-color: #4b5563;
+}
+
+html,
+body,
+#root {
+	min-height: 100%;
+}
+
+body,
+.main,
+.navbar,
+.page-header,
+.container-main,
+.right-section,
+.center-container {
+	background-color: var(--page-bg);
+	color: var(--text-primary);
+}
+
+.navbar,
+.right,
+.right-section > div,
+.center-container > div,
+.container,
+.container-main > div,
+[class*="bg-white"] {
+	border-color: var(--border-color);
+}
+
+.right,
+.right-section > div,
+.center-container > div,
+.container,
+.bg-white,
+.theme-toggle {
+	background-color: var(--surface-bg);
+}
+
+.navbar {
+	background-color: var(--page-bg);
+}
+
+.theme-toggle {
+	color: var(--text-primary);
+}
+
+.theme-toggle:hover {
+	background-color: var(--surface-muted);
+}
+
+.text-gray-500,
+.text-gray-600,
+.text-gray-700,
+.text-gray-800,
+.text-black,
+.text-gray-900 {
+	color: var(--text-primary) !important;
+}
+
+.bg-gray-50,
+.bg-gray-100,
+.bg-white-400 {
+	background-color: var(--surface-muted) !important;
+}
+
+.border-gray-100,
+.border-gray-200,
+.border-gray-300,
+.border-gray-400 {
+	border-color: var(--border-color) !important;
+}
+
+input,
+select,
+textarea {
+	color: var(--text-primary);
+	background-color: var(--surface-bg);
+}
+
+.dark input::placeholder,
+.dark textarea::placeholder {
+	color: #9ca3af;
+}
+
+.dark .bg-white {
+	background-color: var(--surface-bg) !important;
+}
+
+.dark .bg-\[\#006682\] {
+	background-color: #003b4d;
+}

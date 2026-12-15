@@ -7,6 +7,7 @@ import Cart from './Components/pages/Cart'
 import Orders from './Components/pages/Orders'
 import MyAccount from './Components/pages/myAccount'
 import Navbar from './Components/Navbar'
+import { useEffect } from 'react'
 
 function ShopLayout() {
   return (
@@ -40,6 +41,15 @@ function SignupPage() {
 }
 
 function App() {
+  useEffect(() => {
+    const savedTheme = localStorage.getItem('theme')
+    const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches
+    const theme = savedTheme || (prefersDark ? 'dark' : 'light')
+
+    document.documentElement.classList.toggle('dark', theme === 'dark')
+    document.documentElement.style.colorScheme = theme
+  }, [])
+
   return (
     <BrowserRouter>
       <Routes>

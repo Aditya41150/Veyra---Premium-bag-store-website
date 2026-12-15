@@ -1,9 +1,35 @@
-import { useState } from 'react'
-import { Menu } from 'lucide-react';
+import { useEffect, useState } from 'react'
+import { Menu, Moon, Sun } from 'lucide-react';
 import { NavLink, useNavigate } from 'react-router-dom'
 const Navbar = () => {
     const [isMenuOpen, setIsMenuOpen] = useState(false)
+    const [isDark, setIsDark] = useState(() => document.documentElement.classList.contains('dark'))
     const navigate = useNavigate()
+
+    useEffect(() => {
+        setIsDark(document.documentElement.classList.contains('dark'))
+    }, [])
+
+    const toggleTheme = () => {
+        const nextTheme = isDark ? 'light' : 'dark'
+        document.documentElement.classList.toggle('dark', nextTheme === 'dark')
+        document.documentElement.style.colorScheme = nextTheme
+        localStorage.setItem('theme', nextTheme)
+        setIsDark(nextTheme === 'dark')
+    }
+
+    const themeButton = (
+        <button
+            type="button"
+            onClick={toggleTheme}
+            className="theme-toggle inline-grid h-10 w-10 shrink-0 place-items-center rounded-full border border-gray-200 p-0 leading-none transition-colors"
+            aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
+            title={isDark ? 'Light mode' : 'Dark mode'}
+        >
+            {isDark ? <Sun className="block size-5" /> : <Moon className="block size-5" />}
+        </button>
+    )
+
     return (
         <div className="navbar relative z-40 p-5 flex flex-wrap justify-between items-center">
             {/* icon and headline */}
@@ -16,13 +42,14 @@ const Navbar = () => {
             {/* navbar stuff */}
             <div className="nav ">
                 <li className='md:block hidden'>
-                    <div className="list-items flex gap-10 mr-2">
+                    <div className="list-items flex items-center gap-10 mr-2">
                         <NavLink to="/shop" className='hover:text-blue-500 transition-colors duration-200'>Shop</NavLink>
                         <NavLink to="/cart" className='hover:text-blue-500 transition-colors duration-200'>Cart</NavLink>
 
                         <NavLink to="/orders" className='hover:text-blue-500 transition-colors duration-200'>Orders</NavLink>
                         <NavLink to="/my-account" className='hover:text-blue-500 transition-colors duration-200'>My Account</NavLink>
                         <button onClick={() => navigate('/signin')} className='text-red-500'>Logout</button>
+                        {themeButton}
                     </div>
                 </li>
                 {/* hamburger for mobile view for navbar */}
@@ -49,6 +76,9 @@ const Navbar = () => {
                         setIsMenuOpen(false)
                         navigate('/signin')
                     }} className='text-left text-red-500'>Logout</button>
+                    <div className="pt-2">
+                        {themeButton}
+                    </div>
                 </div>
 
             </div>
