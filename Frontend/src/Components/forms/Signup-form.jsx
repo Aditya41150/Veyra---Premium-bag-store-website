@@ -28,7 +28,7 @@ const SignupForm = ({ onNavigate, onSuccess }) => {
         setMessage("");
 
         try {
-            const response = await fetch('http://localhost:3000/create', {
+            const response = await fetch('/api/create', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({ email,password })
